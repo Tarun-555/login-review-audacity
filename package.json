@@ -1,0 +1,14 @@
+{
+  "name": "09-login-review",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "vite": "7.3.7",
+    "vitest": "4.1.12"
+  }
+}

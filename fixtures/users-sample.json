@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "email": "jon.silva@example.com",
+    "password_hash": "48f5f23d5c187917da309f5e8a6fb09edb6d344cefe5837a3327f656468a8d99",
+    "created_at": "2023-02-11T09:14:00Z"
+  },
+  {
+    "id": 2,
+    "email": "Marta.Lopez@Example.com",
+    "password_hash": "fe8b410dcfd73a049624c524caa7d3e420f2ba0bf30dd4850f9b3003f4c22509",
+    "created_at": "2023-05-30T17:02:00Z"
+  },
+  {
+    "id": 3,
+    "email": "k.tanaka@example.org",
+    "password_hash": "d1081027cee3ad97794f6a5ef9f70630c38d6663b77da4adb9c0ed4a43bba7f6",
+    "created_at": "2024-01-08T08:45:00Z"
+  },
+  {
+    "id": 4,
+    "email": "OLGA.IVANOVA@EXAMPLE.COM",
+    "password_hash": "c070c993d265e141b33128a95ce2f5872b143e02d54c6d0f0828ca6a84c019f4",
+    "created_at": "2024-07-19T12:30:00Z"
+  },
+  {
+    "id": 5,
+    "email": "sam.okafor@example.net",
+    "password_hash": "786af60c3e57e90b8b8107093e534454e8bffb790e0357b091cdb491fb42fd75",
+    "created_at": "2025-11-03T21:10:00Z"
+  }
+]
