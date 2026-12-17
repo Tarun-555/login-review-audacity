@@ -10,9 +10,9 @@ interface UserRecord {
 /**
  * Minimal in-memory stand-in for the users table. Supports the two statement
  * shapes used by the auth module:
- *   SELECT <cols> FROM users WHERE email = <value> [LIMIT n]
+ *   SELECT <cols> FROM users WHERE LOWER(email) = $n [LIMIT n]
  *   INSERT INTO users (<cols>) VALUES (<values>) RETURNING <cols>
- * where <value> is either a '$n' placeholder or a single-quoted literal.
+ *   UPDATE users SET password_hash = $n WHERE id = $n
  */
 export class FakeDatabase implements Database {
   readonly users: UserRecord[] = [];
@@ -23,11 +23,11 @@ export class FakeDatabase implements Database {
     this.log.push({ sql, params });
     const text = sql.trim().replace(/\s+/g, ' ');
 
-    const select = text.match(/^SELECT (.+) FROM users WHERE email = (\$\d+|'[^']*')(?: LIMIT (\d+))?$/i);
+    const select = text.match(/^SELECT (.+) FROM users WHERE LOWER\(email\) = (\$\d+)(?: LIMIT (\d+))?$/i);
     if (select) {
       const [, cols, raw, limit] = select;
       const email = this.resolve(raw, params);
-      const matches = this.users.filter((u) => u.email === email);
+      const matches = this.users.filter((u) => u.email.toLowerCase() === email);
       return matches.slice(0, limit ? Number(limit) : undefined).map((u) => this.pick(u, cols));
     }
 
@@ -40,8 +40,23 @@ export class FakeDatabase implements Database {
       names.forEach((name, i) => {
         record[name] = this.resolve(raws[i], params);
       });
+      if (this.users.some((u) => u.email.toLowerCase() === String(record.email).toLowerCase())) {
+        throw Object.assign(new Error('duplicate email'), {
+          code: '23505',
+          constraint: 'users_email_lower_unique',
+        });
+      }
       this.users.push(record);
       return [this.pick(record, returning)];
+    }
+
+    const update = text.match(/^UPDATE users SET password_hash = (\$\d+) WHERE id = (\$\d+)$/i);
+    if (update) {
+      const [, hashParam, idParam] = update;
+      const id = this.resolve(idParam, params);
+      const user = this.users.find((u) => u.id === Number(id));
+      if (user) user.password_hash = String(this.resolve(hashParam, params));
+      return [];
     }
 
     throw new Error(`FakeDatabase: unsupported query: ${sql}`);
